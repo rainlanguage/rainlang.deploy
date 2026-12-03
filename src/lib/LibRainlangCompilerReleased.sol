@@ -55,6 +55,14 @@ import {
     DEPENDENCIES as RainlangCompiler_0_1_15_DEPENDENCIES
 } from "../generated/0_1_15/RainlangCompiler.sol";
 
+import {
+    DEPLOYED_ADDRESS as RainlangCompiler_0_1_16_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as RainlangCompiler_0_1_16_BYTECODE_HASH,
+    CREATION_CODE as RainlangCompiler_0_1_16_CREATION_CODE,
+    RUNTIME_CODE as RainlangCompiler_0_1_16_RUNTIME_CODE,
+    DEPENDENCIES as RainlangCompiler_0_1_16_DEPENDENCIES
+} from "../generated/0_1_16/RainlangCompiler.sol";
+
 /// @title LibRainlangCompilerReleased
 /// @notice Every frozen release of `RainlangCompiler`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -75,7 +83,7 @@ library LibRainlangCompilerReleased {
     /// Every frozen release, in tag order.
     /// @return The released suites.
     function releasedSuites() internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](6);
+        DeploySuite[] memory suites = new DeploySuite[](7);
         suites[0] = DeploySuite({
             suite: "compiler@0_1_10",
             creationCode: RainlangCompiler_0_1_10_CREATION_CODE,
@@ -144,6 +152,18 @@ library LibRainlangCompilerReleased {
             storedRuntimeCode: RainlangCompiler_0_1_15_RUNTIME_CODE,
             artifactPath: "src/concrete/RainlangCompiler.sol:RainlangCompiler",
             dependencies: abi.decode(RainlangCompiler_0_1_15_DEPENDENCIES, (DeployDependency[])),
+            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            networks: new string[](0),
+            describedByMeta: ""
+        });
+        suites[6] = DeploySuite({
+            suite: "compiler@0_1_16",
+            creationCode: RainlangCompiler_0_1_16_CREATION_CODE,
+            storedDeployedAddress: RainlangCompiler_0_1_16_DEPLOYED_ADDRESS,
+            storedBytecodeHash: RainlangCompiler_0_1_16_BYTECODE_HASH,
+            storedRuntimeCode: RainlangCompiler_0_1_16_RUNTIME_CODE,
+            artifactPath: "src/concrete/RainlangCompiler.sol:RainlangCompiler",
+            dependencies: abi.decode(RainlangCompiler_0_1_16_DEPENDENCIES, (DeployDependency[])),
             mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
             networks: new string[](0),
             describedByMeta: ""
