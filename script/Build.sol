@@ -152,7 +152,7 @@ contract Build is BuildScript, RainlangDeploySuites {
                 "\n\n",
                 LibLiteralTable.functionString(
                     vm,
-                    "/// @dev Builds `OPCODE_FUNCTION_POINTERS` in memory from 32-byte literals, the form the\n/// interpreter embeds, so no byte of it is a valid `JUMPDEST`.\n/// @return table `OPCODE_FUNCTION_POINTERS`.",
+                    "/// @dev Builds `OPCODE_FUNCTION_POINTERS` in memory from 32-byte literals, the form the\n/// interpreter embeds, so no byte of it is a valid `JUMPDEST`.\n/// @return table `OPCODE_FUNCTION_POINTERS`.\n// Slither does not see the call from `RainlangInterpreter.opcodeFunctionPointers`.\n//slither-disable-next-line dead-code",
                     "opcodeFunctionPointersLiteral",
                     interpreter.buildOpcodeFunctionPointers()
                 )

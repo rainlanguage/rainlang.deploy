@@ -17,6 +17,8 @@ bytes constant OPCODE_FUNCTION_POINTERS =
 /// @dev Builds `OPCODE_FUNCTION_POINTERS` in memory from 32-byte literals, the form the
 /// interpreter embeds, so no byte of it is a valid `JUMPDEST`.
 /// @return table `OPCODE_FUNCTION_POINTERS`.
+// Slither does not see the call from `RainlangInterpreter.opcodeFunctionPointers`.
+//slither-disable-next-line dead-code
 function opcodeFunctionPointersLiteral() pure returns (bytes memory table) {
     assembly ("memory-safe") {
         table := mload(0x40)
