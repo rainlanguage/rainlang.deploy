@@ -64,13 +64,6 @@ fs_permissions = [
 
 gas_limit = "18446744073709551615"
 
-remappings = [
-  # rainlang 0.2.40's test `OpTest` imports `rain-deploy-0.1.37/` for
-  # `etchZoltuFactory` and `deployZoltu`. 0.1.38 only adds 0G to 0.1.37, so it
-  # serves that import. Remove this once rainlang pins rain-deploy 0.1.38.
-  "rain-deploy-0.1.37/=dependencies/rain-deploy-0.1.38/",
-]
-
 # `recursive_deps` is off, so every package an import resolves through is
 # declared here, including the ones reached only through `rainlang`'s src.
 [dependencies]
