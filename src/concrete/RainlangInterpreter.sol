@@ -12,19 +12,17 @@ import {
     // Exported for convenience.
     //forge-lint: disable-next-line(unused-import)
     OPCODE_FUNCTION_POINTERS,
-    OPCODE_FUNCTION_POINTERS_FRAMED,
-    OPCODE_FUNCTION_POINTERS_LENGTH
+    opcodeFunctionPointersLiteral
 } from "../generated/RainlangInterpreterPointers.sol";
-import {LibFramedPointers} from "../lib/LibFramedPointers.sol";
 
 /// @title RainlangInterpreter
 /// @notice `BaseRainlangInterpreter` bound to its generated opcode function
 /// pointer table.
 contract RainlangInterpreter is BaseRainlangInterpreter {
     /// @inheritdoc BaseRainlangInterpreter
-    /// @dev Unframes `OPCODE_FUNCTION_POINTERS_FRAMED`, so the packed table, which can hold a `0x5b` byte, is never
-    /// in this contract's code.
+    /// @dev Builds the table from `PUSH` literals rather than copying `OPCODE_FUNCTION_POINTERS` from code data, so a
+    /// `0x5b` byte in the table is never a valid `JUMPDEST`.
     function opcodeFunctionPointers() internal view virtual override returns (bytes memory) {
-        return LibFramedPointers.unframe(OPCODE_FUNCTION_POINTERS_FRAMED, OPCODE_FUNCTION_POINTERS_LENGTH);
+        return opcodeFunctionPointersLiteral();
     }
 }

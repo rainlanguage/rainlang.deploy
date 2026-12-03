@@ -16,7 +16,7 @@ import {RainlangStore} from "../src/concrete/RainlangStore.sol";
 import {RainlangInterpreter} from "../src/concrete/RainlangInterpreter.sol";
 import {RainlangCompiler} from "../src/concrete/RainlangCompiler.sol";
 import {LibAllStandardOps} from "rainlang-0.2.42/src/lib/op/LibAllStandardOps.sol";
-import {LibFramedPointers} from "../src/lib/LibFramedPointers.sol";
+import {LibLiteralTable} from "../src/lib/LibLiteralTable.sol";
 
 /// @title Build
 /// @notice Generates the deploy pins for every contract this repo deploys.
@@ -150,15 +150,12 @@ contract Build is BuildScript, RainlangDeploySuites {
             string.concat(
                 LibCodeGen.opcodeFunctionPointersConstantString(vm, interpreter),
                 "\n\n",
-                LibCodeGen.bytesConstantString(
+                LibLiteralTable.functionString(
                     vm,
-                    "/// @dev `OPCODE_FUNCTION_POINTERS` in `LibFramedPointers`' framed layout, the form the interpreter\n/// embeds, so no byte of it is a valid `JUMPDEST`.",
-                    "OPCODE_FUNCTION_POINTERS_FRAMED",
-                    LibFramedPointers.frame(interpreter.buildOpcodeFunctionPointers())
-                ),
-                "\n\n/// @dev The length of `OPCODE_FUNCTION_POINTERS` in bytes.\nuint256 constant OPCODE_FUNCTION_POINTERS_LENGTH = ",
-                vm.toString(interpreter.buildOpcodeFunctionPointers().length),
-                ";"
+                    "/// @dev Builds `OPCODE_FUNCTION_POINTERS` in memory from 32-byte literals, the form the\n/// interpreter embeds, so no byte of it is a valid `JUMPDEST`.\n/// @return table `OPCODE_FUNCTION_POINTERS`.",
+                    "opcodeFunctionPointersLiteral",
+                    interpreter.buildOpcodeFunctionPointers()
+                )
             )
         );
     }
