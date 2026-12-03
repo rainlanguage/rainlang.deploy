@@ -2,20 +2,21 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {BuildScript, GeneratedContract, RetiredContract} from "rain-deploy-0.1.38/src/abstract/BuildScript.sol";
-import {LibRainDeploySnapshot} from "rain-deploy-0.1.38/src/lib/LibRainDeploySnapshot.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.38/src/lib/LibRainDeploy.sol";
+import {BuildScript, GeneratedContract, RetiredContract} from "rain-deploy-0.1.47/src/abstract/BuildScript.sol";
+import {LibRainDeploySnapshot} from "rain-deploy-0.1.47/src/lib/LibRainDeploySnapshot.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
 import {LibCodeGen} from "rain-sol-codegen-0.1.39/src/lib/LibCodeGen.sol";
 import {LibFs} from "rain-sol-codegen-0.1.39/src/lib/LibFs.sol";
-import {LibGenParseMeta} from "rainlang-0.2.40/src/lib/codegen/LibGenParseMeta.sol";
-import {DeployDeclaration} from "rain-deploy-0.1.38/src/abstract/RainDeploySuitesBase.sol";
+import {LibGenParseMeta} from "rainlang-0.2.42/src/lib/codegen/LibGenParseMeta.sol";
+import {DeployDeclaration} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
 import {RainlangDeploySuites} from "../src/abstract/RainlangDeploySuites.sol";
 import {RainlangParser} from "../src/concrete/RainlangParser.sol";
-import {PARSE_META_BUILD_DEPTH} from "rainlang-0.2.40/src/abstract/BaseRainlangParser.sol";
+import {PARSE_META_BUILD_DEPTH} from "rainlang-0.2.42/src/abstract/BaseRainlangParser.sol";
 import {RainlangStore} from "../src/concrete/RainlangStore.sol";
 import {RainlangInterpreter} from "../src/concrete/RainlangInterpreter.sol";
 import {RainlangCompiler} from "../src/concrete/RainlangCompiler.sol";
-import {LibAllStandardOps} from "rainlang-0.2.40/src/lib/op/LibAllStandardOps.sol";
+import {LibAllStandardOps} from "rainlang-0.2.42/src/lib/op/LibAllStandardOps.sol";
+import {LibLiteralTable} from "../src/lib/LibLiteralTable.sol";
 
 /// @title Build
 /// @notice Generates the deploy pins for every contract this repo deploys.
@@ -146,7 +147,16 @@ contract Build is BuildScript, RainlangDeploySuites {
             vm,
             address(interpreter),
             "RainlangInterpreterPointers",
-            LibCodeGen.opcodeFunctionPointersConstantString(vm, interpreter)
+            string.concat(
+                LibCodeGen.opcodeFunctionPointersConstantString(vm, interpreter),
+                "\n\n",
+                LibLiteralTable.functionString(
+                    vm,
+                    "/// @dev Builds `OPCODE_FUNCTION_POINTERS` in memory from 32-byte literals, the form the\n/// interpreter embeds, so no byte of it is a valid `JUMPDEST`.\n/// @return table `OPCODE_FUNCTION_POINTERS`.\n// Slither does not see the call from `RainlangInterpreter.opcodeFunctionPointers`.\n//slither-disable-next-line dead-code",
+                    "opcodeFunctionPointersLiteral",
+                    interpreter.buildOpcodeFunctionPointers()
+                )
+            )
         );
     }
 

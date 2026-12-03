@@ -1,0 +1,25 @@
+[
+  {
+    "timestamp": "2026-12-03T18:09:51Z",
+    "commit": "33754ba67c379e37a3bd9b689b7ada6520bf3beb",
+    "testsAfterCommit": "33754ba67c379e37a3bd9b689b7ada6520bf3beb",
+    "publishedTag": "sol-v0.1.15",
+    "commitsAheadOfTag": 13,
+    "scope": "pr:45: src/lib/LibLiteralTable.sol and RainlangInterpreter.opcodeFunctionPointers (opcode function pointer table built from PUSH literals)",
+    "tool": "adversarial-mutation-test",
+    "skillVersion": "0.35.0",
+    "summary": {
+      "behaviours": 10,
+      "candidates": 0,
+      "confirmed": 0,
+      "testsBefore": 10,
+      "testsAfter": 10,
+      "filed": [],
+      "killedBefore": 10,
+      "survivedBefore": 0,
+      "killedAfter": 10,
+      "survivedAfter": 0,
+      "notes": "Every mutant killed by the existing suite."
+    }
+  }
+]

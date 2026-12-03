@@ -64,21 +64,14 @@ fs_permissions = [
 
 gas_limit = "18446744073709551615"
 
-remappings = [
-  # rainlang 0.2.40's test `OpTest` imports `rain-deploy-0.1.37/` for
-  # `etchZoltuFactory` and `deployZoltu`. 0.1.38 only adds 0G to 0.1.37, so it
-  # serves that import. Remove this once rainlang pins rain-deploy 0.1.38.
-  "rain-deploy-0.1.37/=dependencies/rain-deploy-0.1.38/",
-]
-
 # `recursive_deps` is off, so every package an import resolves through is
 # declared here, including the ones reached only through `rainlang`'s src.
 [dependencies]
 forge-std = "1.17.0"
 "@openzeppelin-contracts" = "5.7.0"
-"rainlang" = "0.2.40"
-rain-deploy = "0.1.38"
-"rain-extrospection" = "0.1.31"
+"rainlang" = "0.2.42"
+rain-deploy = "0.1.47"
+"rain-extrospection" = "0.1.33"
 "rain-intorastring" = "0.1.5"
 "rain-lib-memkv" = "0.2.0"
 "rain-lib-typecast" = "0.1.4"
@@ -90,7 +83,7 @@ rain-sol-codegen = "0.1.39"
 "rain-solmem" = "0.1.28"
 "rain-string" = "0.3.11"
 "rain-tofu-erc20-decimals" = "0.1.5"
-rain-tofu-erc20-decimals-deploy = "0.1.9"
+rain-tofu-erc20-decimals-deploy = "0.1.10"
 
 [soldeer]
 recursive_deps = false

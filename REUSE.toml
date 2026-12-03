@@ -14,6 +14,7 @@ path = [
   ".vscode/**/",
   "Cargo.lock",
   "Cargo.toml",
+  "audit/**/",
   "CLAUDE.md",
   "crates/**/",
   "flake.lock",
