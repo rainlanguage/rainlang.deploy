@@ -1,0 +1,25 @@
+[
+  {
+    "timestamp": "2026-12-03T19:00:00Z",
+    "commit": "0e8e64f85794c7595c8601dc1a4dbafa740c9aa0",
+    "testsAfterCommit": "0e8e64f85794c7595c8601dc1a4dbafa740c9aa0",
+    "publishedTag": "sol-v0.1.15",
+    "commitsAheadOfTag": 10,
+    "scope": "pr:45: src/lib/LibFramedPointers.sol and RainlangInterpreter.opcodeFunctionPointers (framed opcode function pointer table)",
+    "tool": "adversarial-mutation-test",
+    "skillVersion": "0.35.0",
+    "summary": {
+      "behaviours": 15,
+      "candidates": 0,
+      "confirmed": 0,
+      "testsBefore": 6,
+      "testsAfter": 6,
+      "filed": [],
+      "killedBefore": 14,
+      "survivedBefore": 1,
+      "killedAfter": 14,
+      "survivedAfter": 1,
+      "notes": "Survivor U07 (unframe allocates one extra word) is equivalent: unframe overwrites the length word with `length` after the copy, so the returned bytes are identical; only unused memory differs. Recorded in audit/known-false-positives.md."
+    }
+  }
+]
