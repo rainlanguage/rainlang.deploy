@@ -17,6 +17,7 @@ library LibFramedPointers {
     /// @param packed The table.
     /// @return framed `packed` in the framed layout.
     function frame(bytes memory packed) internal pure returns (bytes memory framed) {
+        //slither-disable-next-line divide-before-multiply
         uint256 chunks = (packed.length + 31) / 32;
         framed = new bytes(32 + chunks * 33);
         for (uint256 i = 0; i < chunks; i++) {
@@ -31,6 +32,7 @@ library LibFramedPointers {
     /// @param length The table's length in bytes.
     /// @return packed The table.
     function unframe(bytes memory framed, uint256 length) internal pure returns (bytes memory packed) {
+        //slither-disable-next-line divide-before-multiply
         uint256 chunks = (length + 31) / 32;
         packed = new bytes(chunks * 32);
         assembly ("memory-safe") {
